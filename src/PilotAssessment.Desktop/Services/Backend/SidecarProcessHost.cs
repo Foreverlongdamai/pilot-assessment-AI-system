@@ -120,7 +120,7 @@ public sealed class SidecarProcessHost : IAsyncDisposable
         await StopAsync().ConfigureAwait(false);
     }
 
-    private static ProcessStartInfo CreateStartInfo(BackendLaunchOptions options)
+    internal static ProcessStartInfo CreateStartInfo(BackendLaunchOptions options)
     {
         var startInfo = new ProcessStartInfo
         {

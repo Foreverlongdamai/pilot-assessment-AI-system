@@ -454,6 +454,7 @@ public sealed partial class SceneAssessmentWindow : Window
 
     private void UpdateActions()
     {
+        BriefingNavigationButton.IsEnabled = BriefingInputs.IsEnabled = !_busy && !_dialogOpen;
         Actions.IsEnabled = _workspace is not null && !_busy && !_dialogOpen;
         foreach (var button in ItemCards.Children.OfType<Grid>().SelectMany(row => row.Children.OfType<Button>()))
         {

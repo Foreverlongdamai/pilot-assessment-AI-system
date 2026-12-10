@@ -1,8 +1,7 @@
 # Pilot Assessment System — Portable Release Candidate
 
-This directory contains Pilot Assessment System `v0.1.0-rc.4` for Windows x64. Its acceptance
-state is `pending`; it is not yet the accepted final release and is not a scientifically calibrated
-pilot-rating product.
+This Windows x64 engineering candidate assesses pilot performance in simulator training.
+The version and user acceptance status are recorded in the package's root `README.txt`.
 
 ## Start
 
@@ -10,11 +9,14 @@ pilot-rating product.
 2. Double-click the sole root launcher `PilotAssessment.exe`. The WinUI/.NET payload remains
    contained under `app\`.
 3. The app starts its private Python backend automatically. Do not start Python or SQLite manually.
-4. Model Studio is immediately available from the software-owned current system model; no
-   project is required to inspect or edit Evidence, BN, CPT or task schemes.
-5. Create a project by entering a readable name and selecting an empty folder, or open an existing
-   project. The backend generates its technical project ID.
-6. Import your own canonical Session Bundle or simulator `streams/` + `annotations/` source.
+4. In the flight log assessment workspace, select SCN-001 or SCN-002 and the original 100 Hz
+   simulator CSV, then generate the debrief. The results folder contains the offline HTML
+   report and its JSON evidence file. The optional local pilot archive also requires a pilot
+   identifier and a training session identifier.
+
+For the project and model editing workflows in the accompanying manuals, launch
+`PilotAssessment.exe --legacy-workbench`. In that workbench you can create or open a project,
+edit model parameters and import a canonical Session Bundle.
 
 Keep the directory structure intact. Moving only the launcher or files from `app\` will disconnect
 the desktop from the private runtime, system model and backend source.

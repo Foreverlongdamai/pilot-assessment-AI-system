@@ -18,20 +18,10 @@ public sealed class SceneBackendConnection : IAsyncDisposable
             Gateway = null;
         }
 
-        var located = BackendRuntimeLocator.Locate();
-        var developmentPython = Path.Combine(located.WorkingDirectory, ".venv", "Scripts", "python.exe");
-        var useDevelopmentPython = Path.GetFileName(located.ExecutablePath).Equals("uv.exe", StringComparison.OrdinalIgnoreCase)
-            && File.Exists(developmentPython);
-        if (Path.GetFileName(located.ExecutablePath).Equals("uv.exe", StringComparison.OrdinalIgnoreCase)
-            && !useDevelopmentPython)
-        {
-            throw new FileNotFoundException("未找到项目已配置的 Python 运行环境。", developmentPython);
-        }
+        var located = BackendRuntimeLocator.Locate(pythonModule: "pilot_assessment.scene_assessment");
         var options = new BackendLaunchOptions(
-            useDevelopmentPython ? developmentPython : located.ExecutablePath,
-            useDevelopmentPython ? ["-B", "-u", "-X", "utf8", "-m", "pilot_assessment.scene_assessment"] :
-            located.Arguments.Select(argument => argument == "pilot_assessment.sidecar"
-                ? "pilot_assessment.scene_assessment" : argument).ToArray(),
+            located.ExecutablePath,
+            located.Arguments,
             located.WorkingDirectory,
             located.EnvironmentVariables,
             located.StartupTimeout,

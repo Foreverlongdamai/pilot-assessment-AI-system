@@ -20,6 +20,12 @@
                     <ScrollViewer Grid.RowSpan="2" VerticalScrollBarVisibility="Auto" Margin="0,0,0,20">
                         <StackPanel Spacing="16">
                             <TextBlock Text="评估工作区" FontSize="14" FontWeight="SemiBold" Opacity="0.7" />
+                            <Button x:Name="BriefingNavigationButton" Click="OnBriefingNavigation" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14" CornerRadius="8" AutomationProperties.Name="打开飞行日志评估">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="飞行日志评估" FontSize="18" FontWeight="SemiBold" />
+                                    <TextBlock Text="仿真 CSV · 飞行员讲评" TextWrapping="Wrap" Opacity="0.8" />
+                                </StackPanel>
+                            </Button>
                             <Button x:Name="StudioNavigationButton" Click="OnStudioNavigation" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14" CornerRadius="8" AutomationProperties.Name="打开全局 Model Studio">
                                 <StackPanel Spacing="5">
                                     <TextBlock Text="Model Studio" FontSize="18" FontWeight="SemiBold" />
@@ -30,14 +36,14 @@
                             <StackPanel x:Name="SceneNavigation" Spacing="8" />
                         </StackPanel>
                     </ScrollViewer>
-                    <StackPanel Grid.Row="2" Spacing="10">
+                    <StackPanel x:Name="StudioNotes" Grid.Row="2" Spacing="10" Visibility="Collapsed">
                         <TextBlock Text="D / A = Pass&#x0a;U = Fail" FontSize="15" LineHeight="26" />
                         <TextBlock Text="按 item 导入带真实时间戳和阶段的帧数据，由系统计算偏差和档位。" TextWrapping="Wrap" Opacity="0.7" />
                         <TextBlock x:Name="QuantificationNotice" Text="CPT 参数可编辑&#x0a;正式整段量化方法待确定" TextWrapping="Wrap" Opacity="0.7" />
                     </StackPanel>
                 </Grid>
             </Border>
-            <Grid Grid.Column="1" Padding="28,24,28,12" RowSpacing="16">
+            <Grid x:Name="ModelWorkspacePanel" Grid.Column="1" Padding="28,24,28,12" RowSpacing="16" Visibility="Collapsed">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" />
                 </Grid.RowDefinitions>
@@ -82,6 +88,39 @@
                     </StackPanel>
                 </ScrollViewer>
             </Grid>
+            <ScrollViewer x:Name="BriefingPanel" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Padding="28,24,28,28" Spacing="18" MaxWidth="960" HorizontalAlignment="Stretch">
+                    <TextBlock Text="飞行日志评估" FontSize="30" FontWeight="SemiBold" />
+                    <ContentControl x:Name="BriefingInputs" HorizontalContentAlignment="Stretch">
+                    <StackPanel Spacing="16">
+                        <ComboBox x:Name="BriefingScene" Header="训练场景" SelectedIndex="0" HorizontalAlignment="Stretch">
+                            <ComboBoxItem Tag="SCN-001" Content="SCN-001　直线加速与定点停止" />
+                            <ComboBoxItem Tag="SCN-002" Content="SCN-002　悬停机动与垂直升降" />
+                        </ComboBox>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox x:Name="BriefingCsv" Header="100 Hz 模拟器日志" PlaceholderText="CSV 文件路径" />
+                            <Button Grid.Column="1" Content="选择 CSV" Click="OnChooseBriefingCsv" VerticalAlignment="Bottom" />
+                        </Grid>
+                        <TextBox x:Name="BriefingPilot" Header="飞行员标识" PlaceholderText="可选" />
+                        <CheckBox x:Name="BriefingHistory" Content="保存到本机训练档案" Click="OnBriefingHistoryClick" />
+                        <TextBox x:Name="BriefingSession" Header="训练批次" PlaceholderText="本次训练的唯一标识" Visibility="Collapsed" />
+                        <Button Content="生成讲评报告" Style="{StaticResource AccentButtonStyle}" Click="OnRunBriefing" />
+                    </StackPanel>
+                    </ContentControl>
+                    <ProgressBar x:Name="BriefingProgress" IsIndeterminate="True" Visibility="Collapsed" />
+                    <InfoBar x:Name="BriefingStatus" IsOpen="False" IsClosable="False" />
+                    <StackPanel x:Name="BriefingResults" Spacing="12" Visibility="Collapsed">
+                        <TextBlock x:Name="BriefingResultHeading" FontSize="21" FontWeight="SemiBold" />
+                        <TextBlock x:Name="BriefingResultRecord" Opacity="0.75" TextWrapping="Wrap" />
+                        <StackPanel x:Name="BriefingSubjectList" Spacing="8" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Button Content="打开讲评报告" Click="OnOpenBriefing" />
+                            <Button Content="打开结果目录" Click="OnOpenBriefingDirectory" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
         </Grid>
     </Grid>
 </Window>

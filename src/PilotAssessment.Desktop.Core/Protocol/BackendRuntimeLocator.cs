@@ -24,7 +24,8 @@ public static class BackendRuntimeLocator
     public static BackendLaunchOptions Locate(
         string? applicationBaseDirectory = null,
         string? developmentStartDirectory = null,
-        bool includeCurrentDirectory = true)
+        bool includeCurrentDirectory = true,
+        string? pythonModule = null)
     {
         var applicationRoot = Path.GetFullPath(
             applicationBaseDirectory ?? AppContext.BaseDirectory);
@@ -32,7 +33,9 @@ public static class BackendRuntimeLocator
         {
             if (TryLocatePortable(portableRoot, out var portable))
             {
-                return portable;
+                return pythonModule is null ? portable : new BackendLaunchOptions(
+                    portable.ExecutablePath, [.. PortableSidecarArguments[..^1], pythonModule],
+                    portable.WorkingDirectory, portable.EnvironmentVariables);
             }
         }
 
@@ -50,14 +53,16 @@ public static class BackendRuntimeLocator
                     continue;
                 }
 
-                var uvPath = Path.Combine(root, ".tools", "uv", "uv.exe");
-                if (File.Exists(uvPath) &&
+                var executable = pythonModule is null ? Path.Combine(root, ".tools", "uv", "uv.exe")
+                    : Path.Combine(root, ".venv", "Scripts", "python.exe");
+                if (File.Exists(executable) &&
                     File.Exists(Path.Combine(root, "pyproject.toml")) &&
                     Directory.Exists(Path.Combine(root, "src", "pilot_assessment")))
                 {
                     return new BackendLaunchOptions(
-                        uvPath,
-                        DevelopmentSidecarArguments,
+                        executable,
+                        pythonModule is null ? DevelopmentSidecarArguments :
+                            ["-B", "-u", "-X", "utf8", "-m", pythonModule],
                         root,
                         new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase)
                         {
@@ -71,6 +76,10 @@ public static class BackendRuntimeLocator
             }
         }
 
+        if (pythonModule is not null)
+        {
+            throw new FileNotFoundException("未找到软件自带的 runtime/python 运行环境，或源码目录下的 .venv/Scripts/python.exe。");
+        }
         throw new FileNotFoundException(
             "Could not locate the packaged backend at " +
             "runtime/python/python.exe + backend/src/pilot_assessment, or a development " +

@@ -35,6 +35,7 @@ public sealed partial class SceneAssessmentWindow
             {
                 if (_busy || _dialogOpen) { return; }
                 _document = document;
+                _showBriefing = false;
                 _showStudio = false;
                 ShowCurrentView();
             };
@@ -45,6 +46,7 @@ public sealed partial class SceneAssessmentWindow
     private void OnStudioNavigation(object sender, RoutedEventArgs args)
     {
         if (_busy || _dialogOpen) { return; }
+        _showBriefing = false;
         _showStudio = true;
         if (_projection?.Nodes.FirstOrDefault(node => node.Id == _selectedNodeId) is { } selected)
         {
@@ -56,16 +58,19 @@ public sealed partial class SceneAssessmentWindow
 
     private void UpdateViewVisibility()
     {
+        BriefingPanel.Visibility = _showBriefing ? Visibility.Visible : Visibility.Collapsed;
+        ModelWorkspacePanel.Visibility = StudioNotes.Visibility = _showBriefing ? Visibility.Collapsed : Visibility.Visible;
+        SetNavigationAppearance(BriefingNavigationButton, _showBriefing);
         StudioContent.Visibility = _showStudio ? Visibility.Visible : Visibility.Collapsed;
         SceneContent.Visibility = _showStudio ? Visibility.Collapsed : Visibility.Visible;
         PageHeading.Text = _showStudio ? "Model Studio" : _workspace?.Catalog.Name ?? "评估场景";
         PageDescription.Text = _showStudio
             ? $"{_studio.Documents.Count} 个场景的模型总图 · 点击节点查看和编辑 · 配置与各场景共用"
             : "设置目标与允许量，按 item 导入真实帧，查看 D/A/U、P/F、阶段结果与帧分布。";
-        SetNavigationAppearance(StudioNavigationButton, _showStudio);
+        SetNavigationAppearance(StudioNavigationButton, !_showBriefing && _showStudio);
         foreach (var button in SceneNavigation.Children.OfType<Button>())
         {
-            SetNavigationAppearance(button, !_showStudio && (string?)button.Tag == _workspace?.Catalog.SceneId);
+            SetNavigationAppearance(button, !_showBriefing && !_showStudio && (string?)button.Tag == _workspace?.Catalog.SceneId);
         }
     }
 
