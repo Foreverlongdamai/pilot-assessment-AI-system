@@ -84,6 +84,35 @@ public sealed class BackendRuntimeLocatorTests : IDisposable
     }
 
     [Fact]
+    public void BriefingUsesInstalledDevelopmentPythonWithoutRequiringUv()
+    {
+        Touch(".venv/Scripts/python.exe");
+        Touch("pyproject.toml");
+        Directory.CreateDirectory(PathAt("src/pilot_assessment"));
+        const string module = "pilot_assessment.scene_assessment.briefing_cli";
+        var options = BackendRuntimeLocator.Locate(_root, _root, includeCurrentDirectory: false, pythonModule: module);
+
+        Assert.Equal(PathAt(".venv/Scripts/python.exe"), options.ExecutablePath);
+        Assert.Equal(["-B", "-u", "-X", "utf8", "-m", module], options.Arguments);
+    }
+
+    [Fact]
+    public void BriefingUsesIsolatedPortableRuntimeFromNestedAppDirectory()
+    {
+        Touch("runtime/python/python.exe");
+        Directory.CreateDirectory(PathAt("runtime/site-packages"));
+        Touch("backend/src/pilot_assessment/sidecar/__main__.py");
+        Touch("backend/pyproject.toml");
+        Touch("backend/uv.lock");
+        const string module = "pilot_assessment.scene_assessment.briefing_cli";
+        var options = BackendRuntimeLocator.Locate(PathAt("app"), _root, includeCurrentDirectory: false, pythonModule: module);
+
+        Assert.Equal(PathAt("runtime/python/python.exe"), options.ExecutablePath);
+        Assert.Equal(["-I", "-B", "-u", "-X", "utf8", "-m", module], options.Arguments);
+        Assert.Null(options.EnvironmentVariables["PYTHONPATH"]);
+    }
+
+    [Fact]
     public void LocateExplainsBothSupportedLayoutsWhenNothingIsAvailable()
     {
         Directory.CreateDirectory(_root);

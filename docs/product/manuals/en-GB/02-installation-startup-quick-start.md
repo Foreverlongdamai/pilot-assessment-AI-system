@@ -14,7 +14,7 @@ scientific_status = "engineering-only"
 related_documents = ["PAS-ARCH-001", "PAS-EVALUATOR-001", "PAS-SESSION-001", "PAS-PORTABILITY-001"]
 support = "Record the release label, visible error message and Diagnostics summary; do not send raw biometric or Session data unless an authorised support process requests it."
 release_channel = "release-candidate"
-release_label = "v0.1.0-rc.4"
+release_label = "v0.1.0-rc.5"
 user_acceptance = "pending"
 +++
 
@@ -29,7 +29,7 @@ This is a release candidate with `user_acceptance=pending`. Its starter Evidence
 ## 2. Unpack the complete product
 
 1. Verify the separate `.sha256` file if it is supplied with the ZIP.
-2. Extract the whole archive to a short, writable local path such as `D:\PilotAssessment-0.1.0-rc.4`.
+2. Extract the whole archive to a short, writable local path such as `D:\PilotAssessment-0.1.0-rc.5`.
 3. Keep the root `app\`, `backend\`, `system\`, `runtime\`, `developer\`, `docs\`, `licenses\` and `manifest\` directories together; do not move the launcher or files from `app\` on their own.
 4. Do not extract over an older modified copy. Use a parallel directory so its Python source and `system\` remain recoverable.
 
@@ -38,6 +38,10 @@ The candidate is self-contained. Do not install or activate Python, .NET, SQLite
 ## 3. Start and stop
 
 Double-click the sole root launcher, `PilotAssessment.exe`. It opens the WinUI desktop payload from `app\`; the front end then starts one local Python sidecar as its child process. JSON-RPC travels through stdin/stdout; there is no TCP service. SQLite is an embedded file database used by that Python process, not a separately started application.
+
+The default window opens Flight Log Assessment (飞行日志评估). Select the training scenario and a native 100 Hz CSV, then generate the debrief. Open the report to review each subject and its performance evidence. Open the results directory to access the HTML and JSON files. The pilot identifier and local training history are optional.
+
+For the project and Model Studio workflow in the following sections, close the app and run `.\PilotAssessment.exe --legacy-workbench` from PowerShell in the extracted directory. The screenshots show this workbench.
 
 On normal shutdown the desktop app stops the sidecar. During normal work, use **Save All** or `Ctrl+S` to commit all model and layout changes without closing the software. If edits remain staged at close, the dialog asks whether to save all changes and close, discard all changes and close, or cancel closing. Do not terminate the process while a save or import is in progress.
 
