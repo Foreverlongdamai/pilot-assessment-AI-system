@@ -85,7 +85,11 @@ def register(
         screenshot_id = str(item.get("screenshot_id", ""))
         should_register = screenshot_ids is None or screenshot_id in screenshot_ids
         if not should_register:
-            reused_from = manifest.get("reused_from_release_label")
+            reused_from = (
+                item.get("captured_for_release_label")
+                or item.get("reused_from_release_label")
+                or manifest.get("reused_from_release_label")
+            )
             reuse_reason = manifest.get("reuse_reason")
             if not isinstance(reused_from, str) or not reused_from.strip():
                 raise DocumentationError(
@@ -95,7 +99,6 @@ def register(
                 raise DocumentationError("selective registration requires reuse_reason")
             item["reused_from_release_label"] = reused_from
             item["reuse_reason"] = reuse_reason
-            item.pop("captured_for_release_label", None)
             registered.append(
                 {
                     "screenshot_id": screenshot_id,

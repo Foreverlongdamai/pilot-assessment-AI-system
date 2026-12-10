@@ -8,13 +8,13 @@ document_version = "0.1.0"
 status = "released"
 audience = ["maintainer", "release"]
 information_types = ["tutorial", "how-to", "reference"]
-scope = "说明如何构建、在仓库外验证并交付 Windows x64 v0.1.0-rc.4，同时不提前宣称最终用户验收。"
+scope = "说明如何构建、在仓库外验证并交付 Windows x64 v0.1.0-rc.5，同时不提前宣称最终用户验收。"
 prerequisites = ["位于目标 annotated tag 的 clean source checkout", "明确选择且已保存的 current system model", "Windows x64 build environment"]
 scientific_status = "engineering-only"
 related_documents = ["PAS-ARCH-001", "PAS-QUICKSTART-001", "PAS-PORTABILITY-001", "PAS-PYTHON-CORE-001"]
 support = "保留 delivery JSON、ZIP hash、tag/commit、build log、verification evidence 和签字验收清单。"
 release_channel = "release-candidate"
-release_label = "v0.1.0-rc.4"
+release_label = "v0.1.0-rc.5"
 user_acceptance = "pending"
 +++
 
@@ -28,15 +28,15 @@ user_acceptance = "pending"
 |---|---|
 | Product version | `0.1.0` |
 | Release channel | `release-candidate` |
-| Candidate | `rc.4` |
-| Release label/tag | `v0.1.0-rc.4` |
+| Candidate | `rc.5` |
+| Release label/tag | `v0.1.0-rc.5` |
 | User acceptance | `pending` |
 | Scientific status | `engineering-only` |
 | Formal assessment | supplied starter 保持 `formal_run_authorized=false` |
 
 完成 engineering verification 的 candidate 不等于最终 accepted `v0.1.0`。用户必须实际操作并检查这一份准确 ZIP 后才能记录 acceptance。纯文档修正可按明确类别记录；code/model change 必须产生新的 candidate identity。
 
-RC.4 保留 Assessment 技术执行、任务栏图标和全局删除节点，并修复主动“保存全部”、普通节点松手回弹和五个绿色 Raw Input Family 根不可拖动。静态界面仍真实的截图可以明确记录为从 RC.3 复用；保存和拖拽属于交互行为，必须用实际 WinUI 运行证据验证，不能由静态图片代替。
+RC.5 默认打开飞行日志评估。使用 `--legacy-workbench` 参数可进入项目和模型工作台。本套手册中的截图展示旧工作台，保留其 RC.3 或 RC.4 的原始拍摄记录。
 
 ## 2. Release inputs
 
@@ -72,7 +72,7 @@ Windows x64 ZIP 包含：
 3. 构建 24 份 DOCX，渲染并目视检查每一页；
 4. 运行 focused backend、schema、documentation、release、C# unit/contract 与 x64 Release gates；
 5. 确认 `git status --short` 为空；
-6. 创建 annotated `v0.1.0-rc.4` tag，并证明它 peel 到 `HEAD`。
+6. 创建 annotated `v0.1.0-rc.5` tag，并证明它 peel 到 `HEAD`。
 
 Candidate screenshot capture 后不能再改 UI code；否则 source identity 失效，必须重新截图。
 
@@ -83,9 +83,9 @@ Candidate screenshot capture 后不能再改 UI code；否则 source identity �
 ```powershell
 .\.tools\uv\uv.exe run python tools\release\build_portable.py `
   --system-source .pilot-assessment-local\system `
-  --release-label v0.1.0-rc.4 `
+  --release-label v0.1.0-rc.5 `
   --release-channel release-candidate `
-  --candidate rc.4 `
+  --candidate rc.5 `
   --user-acceptance pending `
   --documentation-status released
 ```
@@ -93,9 +93,9 @@ Candidate screenshot capture 后不能再改 UI code；否则 source identity �
 预期 external delivery artifacts：
 
 ```text
-PilotAssessment-0.1.0-rc.4-win-x64.zip
-PilotAssessment-0.1.0-rc.4-win-x64.zip.sha256
-PilotAssessment-0.1.0-rc.4-win-x64.delivery.json
+PilotAssessment-0.1.0-rc.5-win-x64.zip
+PilotAssessment-0.1.0-rc.5-win-x64.zip.sha256
+PilotAssessment-0.1.0-rc.5-win-x64.delivery.json
 ```
 
 Delivery JSON 记录 filename/bytes/SHA-256、tag/commit、system identity/counts、documentation/SBOM hashes 与 pending acceptance，不能暴露 build-machine absolute paths。
@@ -106,7 +106,7 @@ Delivery JSON 记录 filename/bytes/SHA-256、tag/commit、system identity/count
 
 ```powershell
 .\.tools\uv\uv.exe run python tools\release\verify_archive_external.py `
-  --dist dist\releases\PilotAssessment-0.1.0-rc.4-win-x64.zip `
+  --dist dist\releases\PilotAssessment-0.1.0-rc.5-win-x64.zip `
   --verify-editable-source `
   --verify-operator-extension `
   --launch-desktop `

@@ -2,11 +2,11 @@
   "schema_version": "pilot-assessment-screenshot-manifest-v1",
   "product_version": "0.1.0",
   "release_channel": "release-candidate",
-  "release_label": "v0.1.0-rc.4",
+  "release_label": "v0.1.0-rc.5",
   "user_acceptance": "pending",
-  "reused_from_release_label": "v0.1.0-rc.3",
-  "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts.",
-  "ui_source_tree_sha256": "ff3df364cc99e7c2be292791a2094e0d3cc08c115d5d61c00cb9b944c1613854",
+  "reused_from_release_label": "v0.1.0-rc.4",
+  "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start.",
+  "ui_source_tree_sha256": "9a7f5f6ef6ca4a603aa2a2559e7497624a61462b747e559455f12e703209a453",
   "screenshots": [
     {
       "screenshot_id": "ui-project-launcher",
@@ -27,7 +27,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-project-launcher",
@@ -48,7 +48,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-five-layer-model-studio",
@@ -68,7 +68,9 @@
         "reviewer": "Codex RC.4 lightweight UI review",
         "reviewed_at": "2026-07-22T10:18:03.359690Z"
       },
-      "captured_for_release_label": "v0.1.0-rc.4"
+      "captured_for_release_label": "v0.1.0-rc.4",
+      "reused_from_release_label": "v0.1.0-rc.4",
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-five-layer-model-studio",
@@ -88,7 +90,9 @@
         "reviewer": "Codex RC.4 lightweight UI review",
         "reviewed_at": "2026-07-22T10:18:03.359690Z"
       },
-      "captured_for_release_label": "v0.1.0-rc.4"
+      "captured_for_release_label": "v0.1.0-rc.4",
+      "reused_from_release_label": "v0.1.0-rc.4",
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-evidence-node-editor",
@@ -109,7 +113,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-evidence-node-editor",
@@ -130,7 +134,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-bn-cpt-editor",
@@ -151,7 +155,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-bn-cpt-editor",
@@ -172,7 +176,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-run-results-diagnostics",
@@ -193,7 +197,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     },
     {
       "screenshot_id": "ui-run-results-diagnostics",
@@ -214,7 +218,7 @@
         "reviewed_at": "2026-07-21T18:39:31.900745Z"
       },
       "reused_from_release_label": "v0.1.0-rc.3",
-      "reuse_reason": "RC.4 reuses privacy-reviewed static screens from RC.3; active Save All, persistent drag and toolbar hints are verified as live interactions or focused UI contracts."
+      "reuse_reason": "These images show the legacy workbench launched with --legacy-workbench. The RC.5 default flight-log workspace is described in the quick start."
     }
   ]
 }
