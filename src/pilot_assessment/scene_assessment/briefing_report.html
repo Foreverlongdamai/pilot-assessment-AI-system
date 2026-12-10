@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>飞行员训练复盘报告</title>
+<style>
+:root{color-scheme:light;--ink:#172d36;--muted:#50636b;--rule:#cbd5d5;--wash:#f1f5f3;--teal:#08685b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 32px 64px}h1,h2,h3,p,ul,ol{margin:0}h1{font-size:2rem}
+h2{font-size:1.5rem}h3{font-size:1.05rem;margin:1.3rem 0 .5rem}header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.intro{border-top:5px solid var(--teal);padding-top:12px}.record,.muted,small,.eyeline{color:var(--muted)}.record{margin:8px 0 16px;overflow-wrap:anywhere}
+nav{border-block:1px solid var(--rule);padding:12px 0}nav ul,.bands{padding:0;display:flex;gap:12px 26px;list-style:none;flex-wrap:wrap}
+a{color:#116355;text-underline-offset:3px}section{padding:30px 0;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.status,.grade{font-weight:bold}.pass,.D{color:#096858}.fail,.U{color:#9b352f}.incomplete,.missing,.N{color:#54626b}.A{color:#80520b}
+section header .status{font-size:1rem}.checks{list-style:none;padding:0}.checks li{margin:.3rem 0}.checks li span:last-child{color:var(--muted)}
+section ul:not([class]){padding-left:1.5rem}.estimate,.bands,.eyeline{font-variant-numeric:tabular-nums}
+.estimate{display:flex;gap:12px 32px;align-items:baseline;flex-wrap:wrap}.estimate b{font-size:1.8rem;color:var(--teal)}.bands{gap:20px}
+.eyeline{margin-top:.35rem}.history{margin:12px 0}.history ol{padding-left:1.6rem}.history li strong{margin-left:16px}
+.feedback{padding:0;list-style:none}.feedback li{border-left:2px solid var(--rule);padding-left:14px;margin:.65rem 0}.feedback li p{margin:.15rem 0}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:.6rem 0;text-align:left}th,td{padding:.4rem .6rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}thead th{color:var(--muted)}
+.evidence:target{outline:2px solid var(--teal);outline-offset:2px;scroll-margin-top:15px}
+summary{cursor:pointer}summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.evidence{border-bottom:1px solid var(--rule)}.evidence:first-of-type{border-top:1px solid var(--rule)}
+.evidence summary{padding:10px 0;overflow-wrap:anywhere}.grade{display:inline-block;min-width:3rem}.evidence summary>strong{margin-right:24px}
+.evidence summary>small{float:right}.observation{padding:4px 0 16px 22px}.muted{font-size:.9rem}.observation p{overflow-wrap:anywhere}
+.replay{margin:12px 0;background:var(--wash);padding:12px 16px}.transport{display:flex;align-items:center;gap:12px;margin:10px 0}
+.transport input{flex:1;min-width:30px;accent-color:var(--teal)}button{font:inherit;background:white;border:1px solid #93a5a3;border-radius:3px;cursor:pointer;padding:0 9px;color:var(--ink)}
+.channel{margin:7px 0}.channel figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+figure{margin:0}.channel svg{display:block;background:white;width:100%;height:72px}
+.channel output,.transport output{font-variant-numeric:tabular-nums;font-size:.9rem}.extent{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+@media(max-width:600px){main{padding:18px 14px 38px}h1{font-size:1.55rem}h2{font-size:1.22rem}
+.evidence summary small{display:block;float:none;margin-left:22px}.replay{padding:8px}.observation{padding-left:6px}.estimate{gap:4px 14px}}
+@media print{main{padding:0}section{break-inside:auto}.transport,.replay,nav{display:none}}
+</style></head>
+<body><main><!--REPORT--></main>
+<script id="trace-data" type="application/json"><!--TRACES--></script>
+<script>
+"use strict";
+const traces=JSON.parse(document.querySelector("#trace-data").textContent);
+function node(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+}
+function svgNode(tag,attrs){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [name,value] of Object.entries(attrs)) el.setAttribute(name,value);
+  return el;
+}
+function fmt(n){return Number(n.toFixed(3)).toString();}
+function nearest(points,t){
+  let left=0,right=points.length;
+  while(left<right){
+    const mid=Math.floor((left+right)/2);
+    if(points[mid][0]<t) left=mid+1; else right=mid;
+  }
+  const next=points[left],prev=points[left-1];
+  if(next && Math.abs(next[0]-t)<1e-7) return next;
+  if(!prev || !next || next[2]) return null;
+  return t-prev[0]<=next[0]-t ? prev : next;
+}
+function chart(parent,trace,start,end){
+  const figure=node("figure",undefined,"channel"),cap=node("figcaption");
+  const pts=trace.points,readout=node("output");
+  cap.append(node("strong",trace.name+"（"+trace.unit+"）"),readout);
+  figure.append(cap);parent.append(figure);
+  if(!pts.length){readout.textContent="无有效采样";return ()=>{};}
+  const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+  const x=t=>end>start ? 5+990*(t-start)/(end-start) : 500;
+  const y=v=>hi>lo ? 62-52*(v-lo)/(hi-lo) : 36;
+  const plot=svgNode("svg",{viewBox:"0 0 1000 72",preserveAspectRatio:"none",role:"img","aria-label":trace.name+"原始信号"});
+  let commands="";
+  pts.forEach(([t,v,brk],i)=>{
+    commands+=(brk?"M":"L")+x(t).toFixed(2)+" "+y(v).toFixed(2)+" ";
+    if(brk && (!pts[i+1] || pts[i+1][2])){
+      plot.append(svgNode("circle",{cx:x(t),cy:y(v),r:3,fill:"#147869"}));
+    }
+  });
+  plot.append(svgNode("path",{d:commands,fill:"none",stroke:"#147869","stroke-width":1.6,"vector-effect":"non-scaling-stroke"}));
+  const cursor=svgNode("line",{y1:0,y2:72,stroke:"#9b5228","stroke-dasharray":"3 3","vector-effect":"non-scaling-stroke"});
+  plot.append(cursor);figure.append(plot);
+  const extent=node("div",undefined,"extent");
+  extent.append(node("span",fmt(start)+" s"),node("span","范围 "+fmt(lo)+" 至 "+fmt(hi)+" "+trace.unit+
+    " · 显示 "+pts.length+" / "+trace.count+" 点"),node("span",fmt(end)+" s"));
+  figure.append(extent);
+  return t=>{
+    cursor.setAttribute("x1",x(t));cursor.setAttribute("x2",x(t));
+    const p=nearest(pts,t);
+    readout.textContent=p ? fmt(p[1])+" "+trace.unit+" @ "+fmt(p[0])+" s" : "此处无有效数据";
+  };
+}
+function mount(host,details){
+  if(host.dataset.ready)return;
+  host.dataset.ready="1";
+  const start=Number(host.dataset.low),end=Number(host.dataset.high);
+  const refs=host.dataset.refs.split(",").map(Number),items=refs.map(i=>traces[i]);
+  host.append(node("strong","原始信号回放"));
+  const controls=node("div",undefined,"transport"),btn=node("button","▶"),slider=node("input"),time=node("output");
+  btn.type="button";btn.setAttribute("aria-label","播放回放");btn.title="播放回放";
+  slider.type="range";slider.min=start;slider.max=end;slider.step="any";slider.value=start;slider.setAttribute("aria-label","回放时刻（秒）");
+  btn.disabled=slider.disabled=(start===end || !items.some(t=>t.points.length));
+  controls.append(btn,slider,time);host.append(controls);
+  const update=items.map(t=>chart(host,t,start,end));
+  function draw(t){slider.value=t;time.textContent=fmt(t)+" s";update.forEach(fn=>fn(t));}
+  let running=false,frame=0;
+  function stop(){running=false;cancelAnimationFrame(frame);btn.textContent="▶";
+    btn.setAttribute("aria-label","播放回放");btn.title="播放回放";}
+  btn.addEventListener("click",()=>{
+    if(running){stop();return;}
+    let initial=Number(slider.value);if(initial>=end)initial=start;
+    const mark=performance.now();running=true;btn.textContent="Ⅱ";btn.title="暂停回放";btn.setAttribute("aria-label","暂停回放");
+    function tick(now){if(!running)return;const t=Math.min(end,initial+(now-mark)/1000);
+      draw(t);if(t>=end){stop();return;}frame=requestAnimationFrame(tick);}
+    frame=requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input",()=>{stop();draw(Number(slider.value));});
+  details.addEventListener("toggle",()=>{if(!details.open)stop();});
+  draw(start);
+}
+for(const details of document.querySelectorAll("details.evidence")){
+  details.addEventListener("toggle",()=>{
+    const host=details.querySelector(".replay");
+    if(details.open && host)mount(host,details);
+  });
+}
+function openEvidence(){
+  const details=document.getElementById(location.hash.slice(1));
+  if(details && details.matches("details.evidence")) details.open=true;
+}
+window.addEventListener("hashchange",openEvidence);
+document.addEventListener("click",e=>{
+  const link=e.target.closest("a[href^='#evidence-']");
+  if(link){const target=document.getElementById(link.hash.slice(1));if(target)target.open=true;}
+});
+openEvidence();
+</script></body></html>

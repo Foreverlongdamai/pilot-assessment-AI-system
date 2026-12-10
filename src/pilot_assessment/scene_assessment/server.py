@@ -32,7 +32,22 @@ METHODS = (
     "scene.catalog",
     "scene.validate_configuration",
     "scene.evaluate",
+    "scene.evaluate_briefing",
 )
+
+
+def _evaluate_briefing(params, _context):
+    from pilot_assessment.scene_assessment.briefing import assess
+
+    try:
+        return assess(
+            params["scene_id"],
+            params["columns"],
+            pilot=params.get("pilot"),
+            record=params.get("record", ""),
+        )
+    except ValueError as error:
+        raise InvalidParamsFault(str(error)) from error
 
 
 class SceneDispatcher(JsonRpcDispatcher):
@@ -93,9 +108,12 @@ def serve(input_stream: BinaryIO, output_stream: BinaryIO) -> int:
             lambda p, _c: evaluate(p["configuration"], p["input"]),
             ("configuration", "input"),
         ),
+        "scene.evaluate_briefing": (_evaluate_briefing, ("scene_id", "columns")),
     }
     for name, (handler, expected_keys) in handlers.items():
         optional_keys = ("scene_id", "schema_version") if name == "scene.catalog" else ()
+        if name == "scene.evaluate_briefing":
+            optional_keys = ("pilot", "record")
         dispatcher.register(name, guarded(handler, expected_keys, optional_keys))
     while not shutdown_requested:
         try:
