@@ -2,6 +2,13 @@
 
 飞行员在 VR 模拟器中完成一趟训练后，教员可以从原始飞行日志回答两个问题：这趟的必做任务是否完成？下次练习应该重点看哪一个动作？系统从 100 Hz 的飞行状态和操纵输入计算每个科目的 **performance**，逐项核对必做检查，估计科目能力，并生成可以回看原始信号的个人讲评报告。
 
+## 仿真飞行录像
+
+| 直线加速与定点停止 · 1:00 | 斜向移位与悬停机动 · 2:20 |
+|:---:|:---:|
+| [![驾驶舱视角：沿彩色标杆航线加速、减速并停在目标附近](docs/media/scn-001-flight.webp)](https://foreverlongdamai.github.io/pilot-assessment-AI-system/#scn-001) | [![驾驶舱视角：斜向移位、升降并建立稳定悬停](docs/media/scn-002-flight.webp)](https://foreverlongdamai.github.io/pilot-assessment-AI-system/#scn-002) |
+| [播放原始录像](https://foreverlongdamai.github.io/pilot-assessment-AI-system/#scn-001) | [播放原始录像](https://foreverlongdamai.github.io/pilot-assessment-AI-system/#scn-002) |
+
 本项目是 *Development of AI-Based System for Evaluating eVTOL Pilot Training Effectiveness* 的研究原型。目标是让学员在模拟器中反复练习基础动作，减少对真机、教员和场地的需求。训练向真机的迁移效果及实际节省的成本仍待实验验证。
 
 ## 在 Windows 上评估一趟训练
@@ -19,8 +26,6 @@
 | SCN-002 悬停机动 | 45° 斜向移位与到点悬停 | 斜向移位后到达参照点并建立悬停 |
 | SCN-002 | 定点悬停 | 分别核对四段保持中的位置、高度与航向 |
 | SCN-002 | 垂直升降与悬停建立 | 分别核对三次升降后抵达新高度并恢复稳定悬停的情况 |
-
-**场景录像**来自训练时的驾驶舱视角。第一段展示沿彩色标杆航线接近停止区，第二段展示在位置与高度参照物附近完成移位和悬停机动。[直线加速与减速 · 1 分钟](docs/media/scn-001-flight.mp4) · [悬停机动 · 2 分 20 秒](docs/media/scn-002-flight.mp4)
 
 ## 系统框架
 
